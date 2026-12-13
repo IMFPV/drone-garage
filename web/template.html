@@ -109,6 +109,7 @@ body.home.cli .cmain{display:block}body.home.cli #hDrop{display:none}
 .hsec{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--dim);margin-top:6px}
 .lh .kd{height:26px;font-size:12px;margin-left:auto}
 #mgOut:empty{display:none}
+.bpop{position:fixed;z-index:80;overflow:auto;background:var(--box);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0006;padding:4px}.bpop button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:9px 10px;font-size:15px;cursor:pointer;color:inherit}.bpop button:hover,.bpop button:focus-visible{background:var(--box2)}.bpop .bnew{color:var(--y);font-weight:700}
 .blist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.blist span{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 10px;border:1px solid var(--line);border-radius:14px;font-size:13px}.blist button{background:none;border:0;color:var(--dim);cursor:pointer;font-size:14px;padding:0 6px}
 .dact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 body:not(.pro) .pro-only{display:none!important}
@@ -304,18 +305,18 @@ input[type=range]{width:100%;accent-color:var(--y);height:28px}
 <div class="dtop pro-only"><span class="seg" id="own" role="group" aria-label="Whose drone"><button data-o="mine">My drone</button><button data-o="client">Client</button></span><label class="clrow" id="clRow" hidden><span>Client</span><select class="s" id="clSel"></select></label></div>
 <div class="dg">
 <label class="f"><span id="nameLbl">Frame</span><input class="t" type="text" id="name" placeholder="e.g. AOS 10UL" autocomplete="off"></label>
-<label class="f"><span>Frame brand</span><input class="t" data-d="fbrand" list="dl-frame" placeholder="brand, e.g. AOS" aria-label="Brand" autocomplete="off"></label>
+<label class="f"><span>Frame brand</span><input class="t" data-d="fbrand" data-bl="frame" placeholder="brand, e.g. AOS" aria-label="Brand" autocomplete="off"></label>
 <div class="f"><span>Betaflight</span><div class="verrow"><select class="s" id="ver" aria-label="Betaflight version"></select><button class="btn" id="bVerUpd" title="Look for new Betaflight versions">Update list</button></div></div>
 <label class="f"><span>Class</span><select class="s" data-d="cls"><option value="">—</option><option>Whoop</option><option>Cinewhoop</option><option>Toothpick</option><option>3"</option><option>5"</option><option>7"</option><option>10"</option><option>Other</option></select></label>
 <label class="f pro-only"><span>Tune</span><input class="t" type="text" id="tune" placeholder="e.g. Freestyle v2" autocomplete="off"></label>
-<div class="f"><span>Flight controller</span><div class="pair"><input class="t" data-d="ebrand" list="dl-elec" placeholder="brand" aria-label="FC brand" autocomplete="off"><input class="t" data-d="elec" placeholder="e.g. F405 V4" aria-label="FC model" autocomplete="off"></div></div>
-<div class="f"><span>ESC</span><div class="pair"><input class="t" data-d="escbrand" list="dl-esc" placeholder="brand" aria-label="ESC brand" autocomplete="off"><input class="t" data-d="esc" placeholder="e.g. 55A 4in1, or AIO" aria-label="ESC model" autocomplete="off"></div></div>
-<div class="f"><span>Receiver</span><div class="pair"><input class="t" data-d="rbrand" list="dl-rx" placeholder="brand" aria-label="Brand" autocomplete="off"><select class="s" data-d="rx" aria-label="Receiver system"><option value="">—</option><option>ELRS</option><option>TBS Crossfire</option><option>TBS Tracer</option><option>Other</option></select></div></div>
-<div class="f"><span>Motors</span><div class="mot"><input class="t" data-d="mbrand" list="dl-motors" placeholder="brand" aria-label="Brand" autocomplete="off"><input class="t" data-d="msize" placeholder="size 2207" aria-label="Motor size" autocomplete="off"><input class="t" data-d="kv" inputmode="numeric" placeholder="KV 1950" aria-label="Motor KV" autocomplete="off"></div></div>
+<div class="f"><span>Flight controller</span><div class="pair"><input class="t" data-d="ebrand" data-bl="elec" placeholder="brand" aria-label="FC brand" autocomplete="off"><input class="t" data-d="elec" placeholder="e.g. F405 V4" aria-label="FC model" autocomplete="off"></div></div>
+<div class="f"><span>ESC</span><div class="pair"><input class="t" data-d="escbrand" data-bl="esc" placeholder="brand" aria-label="ESC brand" autocomplete="off"><input class="t" data-d="esc" placeholder="e.g. 55A 4in1, or AIO" aria-label="ESC model" autocomplete="off"></div></div>
+<div class="f"><span>Receiver</span><div class="pair"><input class="t" data-d="rbrand" data-bl="rx" placeholder="brand" aria-label="Brand" autocomplete="off"><select class="s" data-d="rx" aria-label="Receiver system"><option value="">—</option><option>ELRS</option><option>TBS Crossfire</option><option>TBS Tracer</option><option>Other</option></select></div></div>
+<div class="f"><span>Motors</span><div class="mot"><input class="t" data-d="mbrand" data-bl="motors" placeholder="brand" aria-label="Brand" autocomplete="off"><input class="t" data-d="msize" placeholder="size 2207" aria-label="Motor size" autocomplete="off"><input class="t" data-d="kv" inputmode="numeric" placeholder="KV 1950" aria-label="Motor KV" autocomplete="off"></div></div>
 <label class="f"><span>Dry weight (g)</span><input class="t" data-d="weight" inputmode="numeric" placeholder="e.g. 420" autocomplete="off"></label>
-<div class="f"><span>Props</span><div class="pair"><input class="t" data-d="pbrand" list="dl-props" placeholder="brand" aria-label="Brand" autocomplete="off"><input class="t" data-d="props" placeholder="5.1x4.3x3" aria-label="Props model" autocomplete="off"></div></div>
-<div class="f"><span>Battery</span><div class="pair"><input class="t" data-d="bbrand" list="dl-batt" placeholder="brand" aria-label="Brand" autocomplete="off"><input class="t" data-d="batt" placeholder="6S 1100" aria-label="Battery" autocomplete="off"></div></div>
-<div class="f"><span>Video</span><div class="pair"><input class="t" data-d="vbrand" list="dl-video" placeholder="brand" aria-label="Brand" autocomplete="off"><input class="t" data-d="video" placeholder="e.g. O4 Pro" aria-label="Video system" autocomplete="off"></div></div>
+<div class="f"><span>Props</span><div class="pair"><input class="t" data-d="pbrand" data-bl="props" placeholder="brand" aria-label="Brand" autocomplete="off"><input class="t" data-d="props" placeholder="5.1x4.3x3" aria-label="Props model" autocomplete="off"></div></div>
+<div class="f"><span>Battery</span><div class="pair"><input class="t" data-d="bbrand" data-bl="batt" placeholder="brand" aria-label="Brand" autocomplete="off"><input class="t" data-d="batt" placeholder="6S 1100" aria-label="Battery" autocomplete="off"></div></div>
+<div class="f"><span>Video</span><div class="pair"><input class="t" data-d="vbrand" data-bl="video" placeholder="brand" aria-label="Brand" autocomplete="off"><input class="t" data-d="video" placeholder="e.g. O4 Pro" aria-label="Video system" autocomplete="off"></div></div>
 <div id="brandLists" hidden></div>
 <div class="f dphoto"><span>Photo</span><div class="ph"><img id="dImg" hidden alt="Drone photo"><label class="btn" id="dAdd">Add photo<input type="file" id="dFile" accept="image/*" hidden></label><button class="btn" id="dDel" hidden>Remove</button></div></div>
 <label class="f dn"><span>Notes</span><input class="t" data-d="notes" placeholder="anything else worth knowing" autocomplete="off"></label>
@@ -509,11 +510,11 @@ function openVerUpd() {
     : `This page can't reach GitHub by itself. If “Check” doesn't work, download the new version’s <b>.json</b> file from <a href="https://github.com/IMFPV/drone-tune-book/tree/main/versions" target="_blank" rel="noopener">github.com/IMFPV/drone-tune-book/versions</a> and load it here. It stays saved in this browser.`;
   open("#dVerUpd");
 }
-$("#bVerUpd").onclick = $("#setBrands").onclick = () => { $("#dSet").classList.remove("open"); renderBrands(); open("#dBrands"); };
+$("#setBrands").onclick = () => { $("#dSet").classList.remove("open"); renderBrands(); open("#dBrands"); };
 $("#brAdd").onclick = () => { const n = $("#brNew").value.trim(); if (!n) return; rememberBrand($("#brCat").value, n); $("#brNew").value = ""; const c = $("#brCat").value; renderBrands(); $("#brCat").value = c; };
 $("#brNew").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#brAdd").click(); });
 $("#brList").onclick = (e) => { const b = e.target.closest("[data-brdel]"); if (!b) return; const [c, i] = b.dataset.brdel.split(":"); myBrands[c].splice(+i, 1); try { localStorage.setItem("ddb-brands", JSON.stringify(myBrands)); } catch (err) {} buildBrandLists(); renderBrands(); };
-$("#setVer").onclick = () => { $("#dSet").classList.remove("open"); openVerUpd(); };
+$("#bVerUpd").onclick = $("#setVer").onclick = () => { $("#dSet").classList.remove("open"); openVerUpd(); };
 $("#vuCheck").onclick = async () => {
   $("#vuMsg").textContent = "Checking GitHub…";
   try { const a = await updateVersions(true); $("#vuMsg").textContent = a.length ? `Added: Betaflight ${a.join(", ")}.` : `Up to date: Betaflight ${versionList()[0].label} is the latest.`; if (a.length) openVerUpd(), ($("#vuMsg").textContent = `Added: Betaflight ${a.join(", ")}.`); }
@@ -812,6 +813,8 @@ const BRANDS = {
 const BRAND_CAT = { fbrand: "frame", ebrand: "elec", escbrand: "esc", rbrand: "rx", mbrand: "motors", pbrand: "props", bbrand: "batt", vbrand: "video" };
 const CAT_LABEL = { frame: "Frame", elec: "Flight controller", esc: "ESC", rx: "Receiver", motors: "Motors", props: "Props", batt: "Battery", video: "Video" };
 let myBrands = {}; try { myBrands = JSON.parse(localStorage.getItem("ddb-brands") || "{}") || {}; } catch (e) {}
+// drop half-typed entries saved by older builds (a brand that is only the start of another one)
+for (const c in myBrands) { const L = myBrands[c] || []; myBrands[c] = L.filter((b) => !L.some((o) => o !== b && o.toLowerCase().startsWith(b.toLowerCase()))); }
 const brandsOf = (cat) => [...new Set(BRANDS[cat].concat(myBrands[cat] || []))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
 function buildBrandLists() { $("#brandLists").innerHTML = Object.keys(BRANDS).map((c) => `<datalist id="dl-${c}">${brandsOf(c).map((b) => `<option value="${esc(b)}"></option>`).join("")}</datalist>`).join(""); }
 function rememberBrand(cat, name) {
@@ -826,6 +829,34 @@ function renderBrands() {
   const any = Object.keys(myBrands).some((c) => (myBrands[c] || []).length);
   $("#brList").innerHTML = any ? Object.keys(BRANDS).filter((c) => (myBrands[c] || []).length).map((c) => `<b style="font-size:13px">${CAT_LABEL[c]}</b><div class="blist">${myBrands[c].map((b, i) => `<span>${esc(b)}<button data-brdel="${c}:${i}" aria-label="Remove ${esc(b)}">×</button></span>`).join("")}</div>`).join("") : '<div class="msg">No brands of your own yet.</div>';
 }
+// brand picker: our own list under the field (phones don't show datalists reliably)
+const bPop = document.createElement("div"); bPop.className = "bpop"; bPop.hidden = true; document.body.appendChild(bPop);
+let bFor = null;
+function showBrands(inp) {
+  bFor = inp; const cat = inp.dataset.bl.replace(/^dl-/, ""), q = inp.value.trim().toLowerCase();
+  const all = brandsOf(cat), L = q ? all.filter((b) => b.toLowerCase().includes(q)).sort((a, b) => (b.toLowerCase().startsWith(q) - a.toLowerCase().startsWith(q))) : all;
+  const exact = all.some((b) => b.toLowerCase() === q);
+  bPop.innerHTML = L.map((b) => `<button type="button" data-bv="${esc(b)}">${esc(b)}</button>`).join("") + (q && !exact ? `<button type="button" class="bnew" data-bv="${esc(inp.value.trim())}">+ Add “${esc(inp.value.trim())}”</button>` : "");
+  if (!bPop.innerHTML) { bPop.hidden = true; return; }
+  const vh = window.visualViewport ? visualViewport.height + visualViewport.offsetTop : innerHeight, r = inp.getBoundingClientRect(), below = vh - r.bottom, h = Math.min(260, 40 * (L.length + 1));
+  bPop.style.left = Math.max(8, Math.min(r.left, innerWidth - Math.max(r.width, 200) - 8)) + "px"; bPop.style.width = Math.max(r.width, 200) + "px";
+  if (below < h + 12 && r.top > below) { bPop.style.top = ""; bPop.style.bottom = innerHeight - r.top + 4 + "px"; } else { bPop.style.bottom = ""; bPop.style.top = r.bottom + 4 + "px"; }
+  bPop.style.maxHeight = Math.max(140, Math.min(260, (below < h + 12 && r.top > below ? r.top : below) - 16)) + "px";
+  bPop.hidden = false;
+}
+const hideBrands = () => { bPop.hidden = true; bFor = null; };
+document.addEventListener("focusin", (e) => { if (e.target.matches && e.target.matches("input[data-bl]")) showBrands(e.target); });
+document.addEventListener("input", (e) => { if (e.target.matches && e.target.matches("input[data-bl]")) showBrands(e.target); });
+document.addEventListener("focusout", (e) => { if (e.target === bFor) setTimeout(() => { if (document.activeElement !== bFor) hideBrands(); }, 180); });
+document.addEventListener("change", (e) => { const el = e.target; if (el.matches && el.matches("input[data-bl]") && BRAND_CAT[el.dataset.d]) rememberBrand(BRAND_CAT[el.dataset.d], el.value); });
+bPop.addEventListener("pointerdown", (e) => e.preventDefault());
+bPop.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-bv]"); if (!b || !bFor) return; const inp = bFor;
+  inp.value = b.dataset.bv; inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); hideBrands(); inp.blur();
+});
+document.addEventListener("scroll", (e) => { if (bFor && !bPop.contains(e.target)) showBrands(bFor); }, true);
+if (window.visualViewport) visualViewport.addEventListener("resize", () => { if (bFor) showBrands(bFor); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bFor) { hideBrands(); e.stopPropagation(); } }, true);
 const partStr = (brand, model) => [String(brand || "").trim(), String(model || "").trim()].filter(Boolean).join(" ");
 const motorStr = (d) => { const s = String(d.msize || "").trim(), k = String(d.kv || "").trim().replace(/\s*kv$/i, ""); return s || k ? [s, k ? k + "KV" : ""].filter(Boolean).join(" ") : String(d.motors || "").trim(); };
 const droneVal = (k) => { const d = meta.drone;
@@ -968,7 +999,7 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("change", (e) => {
   const el = e.target;
-  if (el.dataset.d) { meta.drone[el.dataset.d] = el.value; if (BRAND_CAT[el.dataset.d]) rememberBrand(BRAND_CAT[el.dataset.d], el.value); syncDrone(); scheduleSave(); return; }
+  if (el.dataset.d) { meta.drone[el.dataset.d] = el.value; syncDrone(); scheduleSave(); return; }
   if (el.id === "ver") { const from = meta.version, to = el.value; const fresh = JSON.stringify(S) === JSON.stringify(sheetDefaults(from)); S = fresh ? sheetDefaults(to) : convertState(S, from, to); B = meta.baseLabel === "Betaflight defaults" ? bfDefaults(to) : convertState(B, from, to); setVersion(to); savePref(); render(); syncView(); if (curId) addLog({ kind: "note", title: `Betaflight ${from} → ${to}`, text: "Firmware version changed on the sheet; matching settings were carried over." }); return; }
   if (el.id === "name") { meta.name = el.value; return; }
   if (el.dataset.mode) { setMode(el.dataset.mode, +el.value); recompute(el.dataset.mode); refresh(); return; }
