@@ -59,7 +59,7 @@ body.home,body.dpage{padding-bottom:0}
 </style>
 <section id="home" aria-label="Garage">
   <header class="hbar">
-    <div class="hb"><img src="/*LOGO*/" alt="IMFPV logo"><span>Drone Garage</span></div>
+    <div class="hb"><img src="/*LOGO*/" alt="Drone Garage logo"><span>Drone Garage</span></div>
     <input type="search" id="hFind" placeholder="Search drones, parts, tunes…" autocomplete="off" aria-label="Search drones">
     <div class="hbr">
       <button class="btn" id="hImp">Import log</button>
@@ -110,6 +110,14 @@ body.home.cli .cmain{display:block}body.home.cli #hDrop{display:none}
 .lh .kd{height:26px;font-size:12px;margin-left:auto}
 #mgOut:empty{display:none}
 .bpop{position:fixed;z-index:80;overflow:auto;background:var(--box);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0006;padding:4px}.bpop button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:7px;padding:9px 10px;font-size:15px;cursor:pointer;color:inherit}.bpop button:hover,.bpop button:focus-visible{background:var(--box2)}.bpop .bnew{color:var(--y);font-weight:700}
+.parts{border:1px solid var(--line);border-radius:14px;background:var(--box);padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px}
+.pth2{display:flex;align-items:center;gap:8px}.pth2 .btn{margin-left:auto;height:30px;font-size:13px;padding:0 10px}
+.ptr{display:grid;grid-template-columns:10px 92px 1fr auto;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 2px;color:inherit;font-size:13.5px;cursor:pointer}.ptr:hover{background:var(--box2)}
+.ptr i{width:9px;height:9px;border-radius:5px}.ptl{color:var(--dim);font-size:12.5px}.ptn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptc{font-variant-numeric:tabular-nums;color:var(--dim)}
+.ptot{font-size:12.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:8px}.ptot:empty{display:none}.ptot b{color:var(--ink)}
+.pbad,.pchk{font-size:11px;font-weight:800;padding:2px 7px;border-radius:9px;white-space:nowrap}.pbad{background:#e5484d22;color:#e5484d}.pchk{background:#f5b30122;color:#b7860a}
+.prep{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}#prFields{display:grid;gap:6px}#prFields>*{min-width:0}
+.phist{display:flex;flex-direction:column;gap:6px}.phist:empty{display:none}.phr{display:flex;flex-direction:column;font-size:13px;border-left:3px solid var(--line);padding-left:8px}.phr span{color:var(--dim);font-size:12px}
 .blist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.blist span{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 10px;border:1px solid var(--line);border-radius:14px;font-size:13px}.blist button{background:none;border:0;color:var(--dim);cursor:pointer;font-size:14px;padding:0 6px}
 .dact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 body:not(.pro) .pro-only{display:none!important}
@@ -168,7 +176,7 @@ input.t{height:36px;border:1px solid var(--line);border-radius:7px;background:va
 .base i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--chg);border:1px solid var(--y);vertical-align:-1px;margin-right:4px}
 </style>
 <header class="top">
-  <div class="brand" id="goHome" role="button" tabindex="0" title="Back to start" style="cursor:pointer"><img class="mark" id="logoImg" src="/*LOGO*/" width="30" height="30" alt="IMFPV logo"><span>Drone Garage</span></div><nav class="crumb" id="crumb" aria-label="Where you are"></nav>
+  <div class="brand" id="goHome" role="button" tabindex="0" title="Back to start" style="cursor:pointer"><img class="mark" id="logoImg" src="/*LOGO*/" width="30" height="30" alt="Drone Garage logo"><span>Drone Garage</span></div><nav class="crumb" id="crumb" aria-label="Where you are"></nav>
   <input type="search" id="qFind" class="qf" placeholder="Search drones…" autocomplete="off" aria-label="Search">
   <button class="btn" id="bLoad">Garage</button>
   <div class="set"><button class="btn gear" id="bSet" title="Settings" aria-label="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
@@ -198,6 +206,7 @@ input.t{height:36px;border:1px solid var(--line);border-radius:7px;background:va
         <div class="ctb"><button class="btn" id="cCmp">Compare</button><button class="btn" id="cMig" title="Move this tune to another Betaflight version">Upgrade</button><button class="btn" id="cQr">QR label</button></div>
         <span class="msg" id="ctMsg"></span>
       </section>
+      <section class="parts" aria-label="Parts"><div class="pth2"><span class="lk">PARTS</span><span id="ptWarn"></span><button class="btn" id="ptAdd">+ Part</button></div><div id="ptList"></div><div class="ptot" id="ptTot"></div></section>
       <section class="stats"><div><b id="nVer">0</b><span>tune versions</span></div><div><b id="nLog">0</b><span>logs</span></div><div><b id="nEnt">0</b><span>entries</span></div></section>
       <section class="lshow"><span class="lk">SHOW</span><label><input type="checkbox" data-lshow="tune" checked> Tune changes</label><label><input type="checkbox" data-lshow="log" checked> Logs and backups</label><label><input type="checkbox" data-lshow="other" checked> Parts, notes and repairs</label></section>
     </aside>
@@ -340,6 +349,29 @@ input[type=range]{width:100%;accent-color:var(--y);height:28px}
   <div class="msg" id="vuMsg" style="margin-top:8px"></div>
   <p class="msg" id="vuHelp" style="margin-top:12px;line-height:1.5"></p>
 </div></div>
+<div class="dlg" id="dPart"><div class="card">
+  <div class="acts"><h2 style="margin-right:auto" id="paTitle">Part</h2><button class="btn" data-close>Cancel</button></div>
+  <p class="msg" id="paName" style="margin:0"></p>
+  <div class="dg" id="paOther"><label class="f"><span>What</span><input class="t" id="pa_label" placeholder="e.g. GPS, camera, buzzer" autocomplete="off"></label><label class="f"><span>Model</span><input class="t" id="pa_name" placeholder="e.g. M10 mini" autocomplete="off"></label></div>
+  <div class="f"><span>Status</span><span class="seg" id="paStatus" role="group" aria-label="Status"><button data-ps="ok">OK</button><button data-ps="check">To check</button><button data-ps="broken">Broken</button></span></div>
+  <div class="dg">
+    <label class="f"><span>Price (<b id="paCur">€</b>)</span><input class="t" id="pa_cost" inputmode="decimal" placeholder="e.g. 89" autocomplete="off"></label>
+    <label class="f"><span>Fitted on</span><input class="t" id="pa_at" type="date"></label>
+    <label class="f dn"><span>Note</span><input class="t" id="pa_note" placeholder="e.g. bent shaft on motor 3" autocomplete="off"></label>
+  </div>
+  <div class="acts"><button class="btn pri" id="paSave">Save</button><button class="btn" id="paReplBtn">Replace…</button><button class="btn" id="paDel" hidden>Remove</button><span class="msg" id="paMsg"></span></div>
+  <div id="paRepl" class="prep" hidden>
+    <span class="lk">REPLACE WITH</span>
+    <div class="pair" id="prFields"></div>
+    <div class="dg">
+      <label class="f"><span>Price</span><input class="t" id="pr_cost" inputmode="decimal" autocomplete="off"></label>
+      <label class="f"><span>Date</span><input class="t" id="pr_at" type="date"></label>
+      <label class="f dn"><span>Why</span><input class="t" id="pr_why" placeholder="e.g. crash, upgrade, worn out" autocomplete="off"></label>
+    </div>
+    <div class="acts"><button class="btn pri" id="prGo">Replace</button></div>
+  </div>
+  <div id="paHist" class="phist"></div>
+</div></div>
 <div class="dlg" id="dBak"><div class="card">
   <div class="acts"><h2 style="margin-right:auto">FC backup</h2><button class="btn" data-close>Cancel</button></div>
   <div class="msg">In the Betaflight CLI type <b>diff all</b>, copy the whole output and paste it here, or load the .txt you saved. It stays in this drone's logbook: you can download it, load its tune, compare it with another backup and move it to a new Betaflight version.</div>
@@ -396,6 +428,7 @@ input[type=range]{width:100%;accent-color:var(--y);height:28px}
     <div class="srow"><span><b>Field labels</b><small>Language of the Betaflight names on the sheets and screenshots.</small></span><span class="seg" id="lang"><button data-l="en">English</button><button data-l="it">Italiano</button></span></div>
     <div class="srow"><span><b>Mode</b><small id="modeTip"></small></span><span class="seg" id="mode"><button data-m="hobby">Hobbyist</button><button data-m="pro">Pro (beta)</button></span></div>
     <div class="srow"><span><b>Betaflight versions</b><small>Add the versions released after this app.</small></span><button class="btn" id="setVer">Update list</button></div>
+    <div class="srow"><span><b>Currency</b><small>For the cost of the parts.</small></span><select class="s" id="setCur" style="height:38px"><option>€</option><option>$</option><option>£</option><option>CHF </option></select></div>
     <div class="srow"><span><b>Brands</b><small>The brand menus for motors, props, FC, ESC and more. Brands you type are added by themselves.</small></span><button class="btn" id="setBrands">Manage</button></div>
     <div class="srow"><span><b>About</b><small>Credits, license and source code.</small></span><button class="btn" id="aboutLink">About</button></div>
   </div>
@@ -848,7 +881,7 @@ const hideBrands = () => { bPop.hidden = true; bFor = null; };
 document.addEventListener("focusin", (e) => { if (e.target.matches && e.target.matches("input[data-bl]")) showBrands(e.target); });
 document.addEventListener("input", (e) => { if (e.target.matches && e.target.matches("input[data-bl]")) showBrands(e.target); });
 document.addEventListener("focusout", (e) => { if (e.target === bFor) setTimeout(() => { if (document.activeElement !== bFor) hideBrands(); }, 180); });
-document.addEventListener("change", (e) => { const el = e.target; if (el.matches && el.matches("input[data-bl]") && BRAND_CAT[el.dataset.d]) rememberBrand(BRAND_CAT[el.dataset.d], el.value); });
+document.addEventListener("change", (e) => { const el = e.target; if (!(el.matches && el.matches("input[data-bl]"))) return; const cat = BRAND_CAT[el.dataset.d] || el.dataset.bl.replace(/^dl-/, ""); if (BRANDS[cat]) rememberBrand(cat, el.value); });
 bPop.addEventListener("pointerdown", (e) => e.preventDefault());
 bPop.addEventListener("click", (e) => {
   const b = e.target.closest("[data-bv]"); if (!b || !bFor) return; const inp = bFor;
@@ -902,6 +935,7 @@ function changeList(a, b, max = 5) {
 function addLog(e) { meta.log = meta.log || []; meta.log.push(Object.assign({ id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), at: Date.now() }, e)); renderLog(); scheduleSave(); }
 const dayLabel = (ts) => { const d = new Date(ts), n = new Date(), y = new Date(n - 864e5); if (d.toDateString() === n.toDateString()) return "Today"; if (d.toDateString() === y.toDateString()) return "Yesterday"; return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: d.getFullYear() === n.getFullYear() ? undefined : "2-digit" }); };
 function renderLog() {
+  if (typeof renderParts === "function") try { renderParts(); } catch (e) {}
   const L = (meta.log || []).slice().sort((a, b) => b.at - a.at);
   const show = {}; document.querySelectorAll("[data-lshow]").forEach((c) => (show[c.dataset.lshow] = c.checked));
   const vis = L.filter((e) => (e.kind === "tune" ? show.tune : e.kind === "log" || e.kind === "backup" ? show.log : show.other));
@@ -1057,7 +1091,7 @@ const open = (id) => $(id).classList.add("open");
 
 // ---------- base / new ----------
 $("#bBase").onclick = () => { B = clone(S); const d = new Date(); meta.baseLabel = `baseline set at ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; refresh(); };
-$("#bNew").onclick = () => { $("#saveMsg").textContent = ""; meta.versions = []; meta.log = []; meta.backups = []; meta.client = ""; sheetSnap = null; S = sheetDefaults(meta.version); B = bfDefaults(meta.version); meta.baseLabel = "Betaflight defaults"; meta.source = null; meta.name = ""; meta.tune = ""; meta.step = null; meta.drone = {}; syncDrone(); meta.owner = "mine"; syncOwner(); HIST = []; finalStep = null; curId = null; $("#name").value = ""; $("#tune").value = ""; refresh(); lastSig = sheetSig(); saveStatus(""); syncView(); };
+$("#bNew").onclick = () => { $("#saveMsg").textContent = ""; meta.versions = []; meta.log = []; meta.backups = []; meta.client = ""; meta.parts = []; sheetSnap = null; S = sheetDefaults(meta.version); B = bfDefaults(meta.version); meta.baseLabel = "Betaflight defaults"; meta.source = null; meta.name = ""; meta.tune = ""; meta.step = null; meta.drone = {}; syncDrone(); meta.owner = "mine"; syncOwner(); HIST = []; finalStep = null; curId = null; $("#name").value = ""; $("#tune").value = ""; refresh(); lastSig = sheetSig(); saveStatus(""); syncView(); };
 
 // ---------- import diff ----------
 $("#bImport").onclick = () => { $("#iMsg").textContent = ""; open("#dImp"); };
@@ -1180,11 +1214,11 @@ let curId = null, HIST = [], finalStep = null;
 async function saveSheet() {
   const name = meta.name.trim() || "Untitled";
   curId = curId || "s" + Date.now().toString(36);
-  return putSheet({ id: curId, owner: meta.owner, name, tune: meta.tune, drone: meta.drone, version: meta.version, saved: Date.now(), S, B, baseLabel: meta.baseLabel, source: meta.source || null, history: HIST, finalStep, versions: meta.versions || [], log: meta.log || [], backups: meta.backups || [], client: meta.client || "" });
+  return putSheet({ id: curId, owner: meta.owner, name, tune: meta.tune, drone: meta.drone, version: meta.version, saved: Date.now(), S, B, baseLabel: meta.baseLabel, source: meta.source || null, history: HIST, finalStep, versions: meta.versions || [], log: meta.log || [], backups: meta.backups || [], client: meta.client || "", parts: meta.parts || [] });
 }
 // autosave: a short pause after each change, one write at a time, only when something changed
 let lastSig = "", saveTimer = null, saving = false, saveAgain = false;
-const sheetSig = () => JSON.stringify([meta.owner, meta.name.trim(), meta.tune, meta.drone, meta.version, S, B, meta.baseLabel, meta.source || null, HIST, finalStep, meta.versions || [], meta.log || [], meta.backups || [], meta.client || ""]);
+const sheetSig = () => JSON.stringify([meta.owner, meta.name.trim(), meta.tune, meta.drone, meta.version, S, B, meta.baseLabel, meta.source || null, HIST, finalStep, meta.versions || [], meta.log || [], meta.backups || [], meta.client || "", meta.parts || []]);
 const saveStatus = (m) => { $("#saveMsg").textContent = m; };
 function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(autoSave, 700); }
 async function autoSave() {
@@ -1197,7 +1231,7 @@ async function autoSave() {
   catch (e) { saveStatus("Couldn't save: " + e.message); }
   saving = false; if (saveAgain) { saveAgain = false; scheduleSave(); }
 }
-function openSheet(x) { setVersion(knownVersion(x.version) ? x.version : LATEST); x = Object.assign({}, x, { version: meta.version }); S = Object.assign(sheetDefaults(x.version), x.S); B = Object.assign(bfDefaults(x.version), x.B); meta.version = x.version; meta.name = x.name || (x.drone && x.drone.frame) || ""; meta.tune = x.tune || ""; meta.drone = Object.assign({}, x.drone || {}); { const d = meta.drone, m = String(d.motors || "").trim().match(/^(.*?)\s*(\d{3,5})\s*kv$/i); if (d.motors && !d.msize && !d.kv) { if (m) { d.msize = m[1]; d.kv = m[2]; } else d.msize = d.motors; delete d.motors; } } syncDrone(); meta.owner = x.owner || "client"; syncOwner(); meta.step = null; HIST = x.history || []; finalStep = x.finalStep ?? null; meta.baseLabel = x.baseLabel || "saved baseline"; meta.source = x.source || null; meta.versions = x.versions || []; meta.log = x.log || []; meta.backups = x.backups || []; meta.client = x.client || ""; curId = x.id; $("#name").value = meta.name; $("#tune").value = meta.tune; render(); syncView(); lastSig = sheetSig(); saveStatus(""); setEditing(false); $("#dLoad").classList.remove("open"); sheetSnap = null; goDrone(); }
+function openSheet(x) { setVersion(knownVersion(x.version) ? x.version : LATEST); x = Object.assign({}, x, { version: meta.version }); S = Object.assign(sheetDefaults(x.version), x.S); B = Object.assign(bfDefaults(x.version), x.B); meta.version = x.version; meta.name = x.name || (x.drone && x.drone.frame) || ""; meta.tune = x.tune || ""; meta.drone = Object.assign({}, x.drone || {}); { const d = meta.drone, m = String(d.motors || "").trim().match(/^(.*?)\s*(\d{3,5})\s*kv$/i); if (d.motors && !d.msize && !d.kv) { if (m) { d.msize = m[1]; d.kv = m[2]; } else d.msize = d.motors; delete d.motors; } } syncDrone(); meta.owner = x.owner || "client"; syncOwner(); meta.step = null; HIST = x.history || []; finalStep = x.finalStep ?? null; meta.baseLabel = x.baseLabel || "saved baseline"; meta.source = x.source || null; meta.versions = x.versions || []; meta.log = x.log || []; meta.backups = x.backups || []; meta.client = x.client || ""; meta.parts = x.parts || []; curId = x.id; $("#name").value = meta.name; $("#tune").value = meta.tune; render(); syncView(); lastSig = sheetSig(); saveStatus(""); setEditing(false); $("#dLoad").classList.remove("open"); sheetSnap = null; goDrone(); }
 async function showList(q = "") {
   $("#lMsg").textContent = "Loading…"; $("#lList").innerHTML = ""; $("#lFind").value = q; if (!$("#dLoad").classList.contains("open")) $("#lIo").textContent = ""; open("#dLoad");
   let all = []; try { all = await listSheets(); } catch (e) { $("#lMsg").textContent = "Couldn't read the saved sheets."; return; }
@@ -1402,7 +1436,7 @@ function drawHome() {
   $("#hCount").textContent = q ? `${list.length} found` : `${homeAll.length} ${homeAll.length === 1 ? "drone" : "drones"}`;
   $("#hAll").hidden = !homeAll.length;
   $("#hAll").textContent = meta.mode === "pro" ? "Open database" : "Backup & manage";
-  const card = (x) => { const d = x.drone || {}; return `<button class="hit" data-hopen="${esc(x.id)}">${okPhoto(d.photo) ? `<img src="${d.photo}" alt="">` : `<span class="ph0">${esc(((x.name || "?").trim()[0] || "?").toUpperCase())}</span>`}<div class="hb2"><div><b>${esc(x.name)}</b> <span class="ctag">${esc(d.cls || "")}</span>${meta.mode === "pro" ? `<span class="own">${(x.owner || "client") === "mine" ? "MY DRONE" : "CLIENT"}</span>` : ""}</div><span class="sp">${esc(sheetSum(x) || "No details yet")}</span><div class="ft"><span class="tc">${x.tune ? "Tune: " + esc(x.tune) : (x.log || []).some((e) => e.kind === "tune" || e.kind === "log") ? "Tune saved" : "No tune yet"}</span>BF ${esc(x.version)}<span class="ag">${esc(ago(x.saved))}</span></div></div></button>`; };
+  const card = (x) => { const d = x.drone || {}; return `<button class="hit" data-hopen="${esc(x.id)}">${okPhoto(d.photo) ? `<img src="${d.photo}" alt="">` : `<span class="ph0">${esc(((x.name || "?").trim()[0] || "?").toUpperCase())}</span>`}<div class="hb2"><div><b>${esc(x.name)}</b> <span class="ctag">${esc(d.cls || "")}</span>${partBadge(x)}${meta.mode === "pro" ? `<span class="own">${(x.owner || "client") === "mine" ? "MY DRONE" : "CLIENT"}</span>` : ""}</div><span class="sp">${esc(sheetSum(x) || "No details yet")}</span><div class="ft"><span class="tc">${x.tune ? "Tune: " + esc(x.tune) : (x.log || []).some((e) => e.kind === "tune" || e.kind === "log") ? "Tune saved" : "No tune yet"}</span>BF ${esc(x.version)}<span class="ag">${esc(ago(x.saved))}</span></div></div></button>`; };
   if (meta.mode === "pro") {
     const cq = CLIENTS.filter((c) => !q || [c.name, c.phone, c.email, c.notes].join(" ").toLowerCase().includes(q)).sort((a, b) => lastWork(clientDrones(b.id)) - lastWork(clientDrones(a.id)) || a.name.localeCompare(b.name));
     const mine = list.filter((x) => x.owner === "mine"), loose = list.filter((x) => x.owner !== "mine" && !CLIENTS.some((c) => c.id === x.client));
@@ -1440,6 +1474,7 @@ $("#goHome").onclick = () => goHome();
 $("#goHome").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goHome(); } };
 /*QR*/
 /*EXTRAS*/
+/*PARTS*/
 renderHome();
 
 refreshVerSelect(); buildBrandLists();

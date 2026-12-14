@@ -7,6 +7,7 @@ Drone Tune Book is now **Drone Garage**: the place for your FPV drones, their tu
 - **Every Betaflight from 4.0 to 2026.12**, each with its own settings, names, defaults and ranges, checked against the Betaflight simulator. New versions can be added from GitHub with *Update list*, without reinstalling.
 - **FC backups**: paste or load a `diff all`; download it, load its tune, compare two backups line by line.
 - **Upgrade Betaflight**: what is renamed, gone, new or reset when moving to another version (including the D Min → D Max swap of 2025.12), plus the CLI for the new version.
+- **Parts**: status, price and fitting date for every part; replacing one keeps its history; build cost and total spent per drone; drones with a broken part are flagged in the garage.
 - **Compare** two tunes, tune versions, backups or drones.
 - **QR label** with the tune or the drone details, saved as an image.
 - **Brand menus** for motors, props, FC/ESC, frame, receiver, battery and video; brands you type are remembered.

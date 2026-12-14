@@ -379,6 +379,7 @@ $("#kReport").onclick = () => {
   const L = [`WORK REPORT — ${c.name}`, [c.phone, c.email].filter(Boolean).join(" · "), `Date: ${bakDate(Date.now())}`, ""];
   for (const x of ds) {
     L.push(`■ ${x.name}${(x.drone || {}).cls ? " (" + x.drone.cls + ")" : ""} — Betaflight ${x.version}`); const s = sheetSum(x); if (s) L.push("  " + s);
+    const pt = partTotals(x.parts); if (pt.now || pt.all) L.push(`  Parts: ${money(pt.now)}${pt.all > pt.now ? ` (spent in total ${money(pt.all)})` : ""}`);
     (x.log || []).slice().sort((a, b) => a.at - b.at).forEach((e) => { L.push(`  ${new Date(e.at).toLocaleDateString("en-GB")}  ${(LKIND[e.kind] || LKIND.note)[0]}  ${e.title || ""}`); if (e.text) e.text.split("\n").forEach((t) => L.push("      " + t)); if ((e.photos || []).length) L.push(`      ${e.photos.length} photo${e.photos.length > 1 ? "s" : ""}`); });
     L.push("");
   }

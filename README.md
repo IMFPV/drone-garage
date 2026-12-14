@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" width="240" alt="Drone Garage logo"></p>
+
 # Drone Garage
 
 **Every drone, every tune, every fix.** A garage for your FPV drones: each one with its parts, its Betaflight tunes (PID, rates, filters), blackbox logs, FC backups, repairs and photos in one logbook. Load a log or a CLI diff, compare tunes, move a tune to a new Betaflight version and export the CLI.
@@ -21,6 +23,7 @@ Get the app for Mac, Windows or Linux from the **[Releases](../../releases)** pa
 - Drone details with brand menus (motors, props, FC/ESC, frame, receiver, battery, video): pick a known brand or type your own.
 - **FC backups**: keep the `diff all` in the logbook, download it, load its tune, and compare two backups line by line (ports, modes, OSD included).
 - **Upgrade Betaflight**: see what is renamed, gone, new or reset when moving a tune or a backup to another version, and get the CLI made for the new one.
+- **Parts** with status (OK, to check, broken), price and fitting date; replace a part and its history is kept, with the build cost and the total spent.
 - **Compare** any two tunes, tune versions, backups or drones side by side.
 - **QR label** for the drone or its case: scan it to get the tune ready for the CLI, or the drone details.
 - **Pro mode**: one hangar per client, their full work history and a work report to send.
