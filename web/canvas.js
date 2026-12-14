@@ -235,7 +235,7 @@ function bTimeline(steps) {
 function drawCard(tabs, kind = "sheet") {
   const blocks = [];
   const sub = kind === "report" ? (meta.lang === "it" ? "Report: dall'inizio al finale" : "Tuning report: start → final") : tabs.length > 1 ? (meta.lang === "it" ? "Configurazione completa" : "Full setup") : t(TABS.find((x) => x[0] === tabs[0])[1]);
-  const head = "Drone DB";
+  const head = "Drone Garage";
   const anyChg = HL && Object.keys(S).some((k) => String(S[k]) !== String(B[k]));
   const d = new Date(), ds = d.toLocaleDateString("en-GB") + " " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   const dsum = kind !== "report" ? droneSummary() : "";
@@ -255,7 +255,7 @@ function drawCard(tabs, kind = "sheet") {
   for (const tb of tabs) { if (tabs.length > 1) blocks.push(tabBand(t(TABS.find((x) => x[0] === tb)[1]))); blocks.push(...CARDS[tb]()); }
   blocks.push({ h: 34, d: (c, y) => {
     if (anyChg) { rr(c, 18, y + 9, 12, 12, 3, C.chg, C.y); tx(c, kind === "report" ? (meta.lang === "it" ? "azzurro = partenza, giallo = finale" : "blue = start, yellow = final") : (meta.lang === "it" ? (BA ? "azzurro = prima, giallo = dopo, rispetto a " : "in giallo: modificato rispetto a ") : (BA ? "blue = before, yellow = after, vs " : "yellow: changed vs ")) + (kind === "report" ? "" : meta.baseLabel), 38, y + 20, 11.5, C.dim); }
-    drawMark(c, CW - 36, y + 5, 20); tx(c, "Drone DB v" + APP_VER, CW - 44, y + 20, 11.5, C.dim, 600, "right");
+    drawMark(c, CW - 36, y + 5, 20); tx(c, "Drone Garage v" + APP_VER, CW - 44, y + 20, 11.5, C.dim, 600, "right");
   } });
   const H = blocks.reduce((a, b) => a + b.h, 0), k = 2;
   const cv = document.createElement("canvas"); cv.width = CW * k; cv.height = H * k;
@@ -304,7 +304,7 @@ $("#sCopy").onclick = () => lastCanvas && copyCanvas(lastCanvas);
 $("#sHl").onchange = $("#sBa").onchange = () => shot(lastTabs, false);
 $("#sSave").onclick = async () => {
   if ((!downloads && !window.imfpv) || !lastCanvas) return;
-  const nm = ("Drone DB " + (meta.name || "setup") + " " + (lastKind === "report" ? "report" : lastTabs.join("-"))).replace(/[^\p{L}\p{N} _.-]/gu, "").trim().replace(/\s+/g, "_") + ".png";
+  const nm = ("Drone Garage " + (meta.name || "setup") + " " + (lastKind === "report" ? "report" : lastTabs.join("-"))).replace(/[^\p{L}\p{N} _.-]/gu, "").trim().replace(/\s+/g, "_") + ".png";
   if (window.imfpv) { try { const p = await imfpv.savePng(lastCanvas.toDataURL("image/png"), nm); $("#sMsg").textContent = p ? "Saved " + p : "Save cancelled."; } catch (e) { $("#sMsg").textContent = "Couldn't save the image."; } return; }
   const blob = await new Promise((r) => lastCanvas.toBlob(r, "image/png"));
   try { await downloads.save({ filename: nm, data: blob }); $("#sMsg").textContent = "Saved " + nm; } catch (e) { $("#sMsg").textContent = "Save cancelled or not allowed."; }

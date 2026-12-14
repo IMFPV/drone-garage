@@ -214,7 +214,7 @@ function migCli() {
   return withVer(to, () => {
     const D = bfDefaults(to), ch = (sc) => scopeKeys(sc, to).filter((k) => k in st && fmtIn(k, st[k], to) !== fmtIn(k, D[k], to));
     const setl = (ks) => ks.map((k) => `set ${cliName(k, to)} = ${fmtIn(k, st[k], to)}`);
-    const L = [`# Drone DB — ${meta.name || "drone"}: ${s.label} moved from Betaflight ${verLabel(s.version)} to ${verLabel(to)}`, `# Paste in the CLI tab of Betaflight ${verLabel(to)}, after flashing with "Full chip erase".`, ""];
+    const L = [`# Drone Garage — ${meta.name || "drone"}: ${s.label} moved from Betaflight ${verLabel(s.version)} to ${verLabel(to)}`, `# Paste in the CLI tab of Betaflight ${verLabel(to)}, after flashing with "Full chip erase".`, ""];
     const rest = s.bak && $("#mgRest").checked ? backupRest(s.bak.text, s.version, to) : null;
     if (rest) {
       L.push("# --- the rest of the backup, as it was (not checked: a line Betaflight doesn't know shows an error and is skipped) ---", "batch start", "");
@@ -248,7 +248,7 @@ function qrPayload(what) {
     return [`# ${meta.name || "drone"} · BF ${meta.version}${meta.tune ? " · " + meta.tune : ""}`].concat(L).join("\n");
   }
   const d = meta.drone, row = (k, v) => (v ? `${k}: ${v}` : "");
-  return ["Drone DB", meta.name || "drone", [d.cls, "Betaflight " + verLabel(meta.version)].filter(Boolean).join(" · "), row("Frame", partStr(d.fbrand, d.frame)), row("FC", droneVal("elec")), row("ESC", droneVal("esc")), row("Motors", droneVal("motors")), row("Props", droneVal("props")), row("Battery", droneVal("batt")), row("Video", droneVal("video")), row("RX", droneVal("rx")), row("Weight", droneVal("weight")), row("Tune", meta.tune), row("Owner", clientName(meta.client)), row("Updated", bakDate(Date.now()))].filter(Boolean).join("\n");
+  return ["Drone Garage", meta.name || "drone", [d.cls, "Betaflight " + verLabel(meta.version)].filter(Boolean).join(" · "), row("Frame", partStr(d.fbrand, d.frame)), row("FC", droneVal("elec")), row("ESC", droneVal("esc")), row("Motors", droneVal("motors")), row("Props", droneVal("props")), row("Battery", droneVal("batt")), row("Video", droneVal("video")), row("RX", droneVal("rx")), row("Weight", droneVal("weight")), row("Tune", meta.tune), row("Owner", clientName(meta.client)), row("Updated", bakDate(Date.now()))].filter(Boolean).join("\n");
 }
 function makeQr(text) {
   qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
@@ -276,7 +276,7 @@ function drawQr() {
   for (const r of rows) { for (const l of wrapText(c, r, tw).slice(0, 2)) { if (y > H - 80) break; c.fillText(l, tx, y); y += 38; } }
   c.font = "600 24px Inter, system-ui, sans-serif"; c.fillStyle = "#666";
   const own = clientName(meta.client);
-  c.fillText([own ? "Owner: " + own : "", bakDate(Date.now()), "Drone DB"].filter(Boolean).join(" · "), tx, H - 36);
+  c.fillText([own ? "Owner: " + own : "", bakDate(Date.now()), "Drone Garage"].filter(Boolean).join(" · "), tx, H - 36);
   c.font = "600 22px Inter, system-ui, sans-serif"; c.fillStyle = "#666";
   if (wide) c.fillText(qrWhat === "tune" && !note ? "Scan: the tune, ready for the CLI" : "Scan: drone details", qx + 10, qy + qs + 22);
   $("#qrMsg").textContent = note || (q ? `${txt.length} characters in the QR.` : "Too much text for a QR code.");
@@ -382,7 +382,7 @@ $("#kReport").onclick = () => {
     (x.log || []).slice().sort((a, b) => a.at - b.at).forEach((e) => { L.push(`  ${new Date(e.at).toLocaleDateString("en-GB")}  ${(LKIND[e.kind] || LKIND.note)[0]}  ${e.title || ""}`); if (e.text) e.text.split("\n").forEach((t) => L.push("      " + t)); if ((e.photos || []).length) L.push(`      ${e.photos.length} photo${e.photos.length > 1 ? "s" : ""}`); });
     L.push("");
   }
-  L.push("Made with Drone DB");
+  L.push("Made with Drone Garage");
   $("#rpTxt").value = L.join("\n"); $("#rpMsg").textContent = ""; open("#dRep");
 };
 $("#rpCopy").onclick = async () => { try { if (window.imfpv) await imfpv.copyText($("#rpTxt").value); else await navigator.clipboard.writeText($("#rpTxt").value); $("#rpMsg").textContent = "Copied."; } catch (e) { $("#rpTxt").select(); $("#rpMsg").textContent = "Copy isn't allowed here: the text is selected, copy it manually."; } };

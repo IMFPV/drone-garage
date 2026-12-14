@@ -1,6 +1,6 @@
-# Drone DB
+# Drone Garage
 
-Betaflight PID, rates and filter sheets for your drones. Set the values, take a screenshot and send it, so whoever applies them can't get them wrong. Load a blackbox log or a CLI diff to show **before → after**, keep a sheet for each drone and export a CLI diff.
+**Every drone, every tune, every fix.** A garage for your FPV drones: each one with its parts, its Betaflight tunes (PID, rates, filters), blackbox logs, FC backups, repairs and photos in one logbook. Load a log or a CLI diff, compare tunes, move a tune to a new Betaflight version and export the CLI.
 
 Made by **IMFPV**.
 
@@ -8,9 +8,9 @@ Made by **IMFPV**.
 
 Get the app for Mac, Windows or Linux from the **[Releases](../../releases)** page.
 
-- **Mac**: unzip, move *Drone DB* to Applications. The app is not signed: the first time, right-click it and choose *Open*, or run `xattr -cr "/Applications/Drone DB.app"` in Terminal.
-- **Windows**: unzip and run `Drone DB.exe`. SmartScreen may warn about an unknown publisher: *More info → Run anyway*.
-- **Linux**: extract and run `./"Drone DB"`.
+- **Mac**: unzip, move *Drone Garage* to Applications. The app is not signed: the first time, right-click it and choose *Open*, or run `xattr -cr "/Applications/Drone Garage.app"` in Terminal.
+- **Windows**: unzip and run `Drone Garage.exe`. SmartScreen may warn about an unknown publisher: *More info → Run anyway*.
+- **Linux**: extract and run `./"Drone Garage"`.
 
 ## What it does
 
@@ -42,7 +42,7 @@ Desktop app (Electron):
 cd desktop
 npm install
 python3 mkapp.py        # copies web/index.html into desktop/app with local fonts
-npx electron-packager . "Drone DB" --platform=darwin --arch=arm64 --icon=icon --out=out
+npx electron-packager . "Drone Garage" --platform=darwin --arch=arm64 --icon=icon --out=out
 # other targets: --platform=darwin --arch=x64 | --platform=win32 --arch=x64 | --platform=linux --arch=x64
 ```
 
@@ -58,7 +58,7 @@ tools/betaflight-versions/add-version.sh 2027.6.1
 
 ## License
 
-Drone DB is free software under the **GNU General Public License v3.0 or later**: see [LICENSE](LICENSE).
+Drone Garage is free software under the **GNU General Public License v3.0 or later**: see [LICENSE](LICENSE).
 
 Credits:
 
@@ -68,6 +68,6 @@ Credits:
 - **QR Code Generator** by Kazuhiko Arase (MIT). “QR Code” is a registered trademark of DENSO WAVE INCORPORATED.
 - Desktop app built with **Electron** (MIT).
 
-Drone DB is an independent tool. It is not affiliated with, endorsed by or supported by the Betaflight project; the Betaflight name is only used to say which firmware versions it works with. The IMFPV name and logo belong to IMFPV and are not covered by the GPL.
+Drone Garage is an independent tool. It is not affiliated with, endorsed by or supported by the Betaflight project; the Betaflight name is only used to say which firmware versions it works with. The IMFPV name and logo belong to IMFPV and are not covered by the GPL.
 
 Always check the values on your own drone before flying. Use at your own risk.

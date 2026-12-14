@@ -1,5 +1,5 @@
 #!/bin/bash
-# Add a Betaflight release to Drone DB.
+# Add a Betaflight release to Drone Garage.
 # usage: tools/betaflight-versions/add-version.sh <betaflight tag, e.g. 2027.6.1>
 # Needs: git, make, gcc, python3, node. Builds the firmware simulator (SITL), reads every CLI setting
 # (value, range, allowed values), fills the few the simulator doesn't compile from the source code,

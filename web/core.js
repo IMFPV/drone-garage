@@ -1,4 +1,4 @@
-// Drone DB — core model (Betaflight 4.0 to 2026.12; per-version data in versions/*.json)
+// Drone Garage — core model (Betaflight 4.0 to 2026.12; per-version data in versions/*.json)
 // Values are stored in firmware/CLI units; the UI converts for display.
 
 const F = Math.fround;
@@ -311,7 +311,7 @@ const scopeKeys = (scope, v = CUR) => {
 };
 function toCli(s, meta) {
   const out = [];
-  out.push("# Drone DB" + (meta && meta.name ? " — " + meta.name : ""));
+  out.push("# Drone Garage" + (meta && meta.name ? " — " + meta.name : ""));
   out.push("# Betaflight " + (meta && meta.version || LATEST) + " — applies to the ACTIVE PID profile and rate profile");
   out.push("");
   out.push("# filters (global)");

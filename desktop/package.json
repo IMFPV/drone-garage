@@ -1,8 +1,8 @@
 {
-  "name": "drone-db",
-  "productName": "Drone DB",
+  "name": "drone-garage",
+  "productName": "Drone Garage",
   "version": "2.0.0",
-  "description": "Drone DB: your FPV drones, Betaflight tunes, logs and backups in one place",
+  "description": "Drone Garage: your FPV drones, Betaflight tunes, logs and backups in one place",
   "main": "main.js",
   "author": "IMFPV",
   "license": "GPL-3.0-or-later",
