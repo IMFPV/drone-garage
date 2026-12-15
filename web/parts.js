@@ -20,13 +20,15 @@ function partRows(x = { drone: meta.drone, parts: meta.parts, name: meta.name })
   const d = x.drone || {}, P = x.parts || [], rows = [];
   for (const [cat, label] of PART_CATS) {
     const p = P.find((q) => q.cat === cat) || null;
-    const nm = withDrone(d, () => droneVal(cat));
+    let nm = withDrone(d, () => droneVal(cat));
+    if (cat === "frame" && !nm && x.name) { const fb = String(d.fbrand || "").trim(); nm = partStr(fb && !x.name.toLowerCase().includes(fb.toLowerCase()) ? fb : "", x.name); }
     if (!nm && !p) continue;
     rows.push({ cat, label, name: nm, p });
   }
   P.filter((q) => q.cat === "other").forEach((q) => rows.push({ cat: "other", label: q.label || "Part", name: q.name || "", p: q }));
   return rows;
 }
+function partName(cat) { let nm = droneVal(cat); if (cat === "frame" && !nm && meta.name) { const fb = String(meta.drone.fbrand || "").trim(); nm = partStr(fb && !meta.name.toLowerCase().includes(fb.toLowerCase()) ? fb : "", meta.name); } return nm; }
 function withDrone(d, fn) { const keep = meta.drone, kn = meta.name; meta.drone = d; try { return fn(); } finally { meta.drone = keep; meta.name = kn; } }
 function partTotals(P) {
   let now = 0, all = 0, bad = 0, chk = 0;
@@ -53,7 +55,7 @@ function openPart(cat, pid) {
   pEd = { cat, p, isNew: !base };
   const ci = catInfo(cat);
   $("#paTitle").textContent = cat === "other" ? (base ? p.label || "Part" : "New part") : ci[1];
-  $("#paName").textContent = cat === "other" ? "" : droneVal(cat) || "Not filled in yet: set it in Edit drone, or with Replace.";
+  $("#paName").textContent = cat === "other" ? "" : partName(cat) || "Not filled in yet: set it in Edit drone, or with Replace.";
   $("#paOther").hidden = cat !== "other";
   $("#pa_label").value = p.label || ""; $("#pa_name").value = p.name || "";
   $("#paStatus").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.ps === (p.status || "ok")));
@@ -97,7 +99,7 @@ $("#paSave").onclick = () => {
 $("#paReplBtn").onclick = fillRepl;
 $("#prGo").onclick = () => {
   const p = readPart(), cat = pEd.cat, d = meta.drone;
-  const oldName = cat === "other" ? p.name : droneVal(cat);
+  const oldName = cat === "other" ? p.name : partName(cat);
   const vals = {}; $("#prFields").querySelectorAll("[data-rk]").forEach((el) => (vals[el.dataset.rk] = el.value.trim()));
   if (cat === "other") { if (!vals.name) { $("#paMsg").textContent = "Write the new part."; return; } }
   else if (!Object.values(vals).some(Boolean)) { $("#paMsg").textContent = "Write the new part."; return; }
@@ -106,7 +108,7 @@ $("#prGo").onclick = () => {
   if (cat === "other") p.name = vals.name; else Object.assign(d, vals);
   p.cost = $("#pr_cost").value.trim(); p.at = when; p.status = "ok";
   storePart(p);
-  const newName = cat === "other" ? p.name : droneVal(cat), label = cat === "other" ? p.label || "Part" : catInfo(cat)[1];
+  const newName = cat === "other" ? p.name : partName(cat), label = cat === "other" ? p.label || "Part" : catInfo(cat)[1];
   addLog({ kind: "parts", title: `${label}: ${oldName || "—"} → ${newName}`, text: [why, money(p.cost)].filter(Boolean).join(" · ") });
   $("#dPart").classList.remove("open"); syncDrone(); syncView(); scheduleSave();
 };
