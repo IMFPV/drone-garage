@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drone Garage</title>
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Drone Garage">
 <meta name="claude:search" content="Drone Garage: your FPV drones with a logbook of tunes, logs and part swaps, plus a Betaflight-style PID, rates and filter settings sheet for remote FPV drone tuning. You set sliders, PID values, I-term relax, dynamic idle, angle, all filters and Actual rates with the same scales as the Betaflight App, then generate a ready-to-send screenshot image or CLI commands. Dark yellow-accented look like the Betaflight configurator, with blackbox log or diff import and a before/after view of changes.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2752,6 +2759,8 @@ $("#ptAdd").onclick = () => openPart("other");
 $("#setCur").onchange = (e) => { CUR_SYM = e.target.value; try { localStorage.setItem("ddb-cur", CUR_SYM); } catch (err) {} syncView(); };
 $("#setCur").value = CUR_SYM;
 
+// phone version on GitHub Pages: works offline and installs on the home screen
+if ("serviceWorker" in navigator && /\.github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
 renderHome();
 
 refreshVerSelect(); buildBrandLists();

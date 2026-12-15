@@ -14,6 +14,7 @@
   <a href="../../releases/download/v2.0/Drone-Garage-2.0-Mac-Intel.zip"><img src="https://img.shields.io/badge/Mac-Intel-fed401?style=for-the-badge&logo=apple&logoColor=white&labelColor=111111" alt="Download for Mac (Intel)"></a>
   <a href="../../releases/download/v2.0/Drone-Garage-2.0-Windows-x64.zip"><img src="https://img.shields.io/badge/Windows-x64-fed401?style=for-the-badge&logo=windows&logoColor=white&labelColor=111111" alt="Download for Windows"></a>
   <a href="../../releases/download/v2.0/Drone-Garage-2.0-Linux-x64.tar.gz"><img src="https://img.shields.io/badge/Linux-x64-fed401?style=for-the-badge&logo=linux&logoColor=white&labelColor=111111" alt="Download for Linux"></a>
+  <a href="https://imfpv.github.io/drone-garage/"><img src="https://img.shields.io/badge/iPhone%20·%20Android-open%20the%20app-fed401?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=111111" alt="Open on iPhone or Android"></a>
 </p>
 
 <p align="center">
@@ -44,6 +45,7 @@
 | 🍎 Mac (Intel) | 2.0 | [Drone-Garage-2.0-Mac-Intel.zip](../../releases/download/v2.0/Drone-Garage-2.0-Mac-Intel.zip) | macOS 11+, Intel |
 | 🪟 Windows | 2.0 | [Drone-Garage-2.0-Windows-x64.zip](../../releases/download/v2.0/Drone-Garage-2.0-Windows-x64.zip) | Windows 10/11, 64-bit |
 | 🐧 Linux | 2.0 | [Drone-Garage-2.0-Linux-x64.tar.gz](../../releases/download/v2.0/Drone-Garage-2.0-Linux-x64.tar.gz) | 64-bit |
+| 📱 **iPhone · Android** | 2.0 | [**imfpv.github.io/drone-garage**](https://imfpv.github.io/drone-garage/) | Safari or Chrome, nothing to install |
 
 All versions and release notes: [Releases](../../releases).
 
@@ -73,10 +75,23 @@ All versions and release notes: [Releases](../../releases).
 
 **Linux**: extract and run `./"Drone Garage"`.
 
+**iPhone and Android**: open [**imfpv.github.io/drone-garage**](https://imfpv.github.io/drone-garage/) and add it to the home screen:
+
+- **iPhone** (Safari): Share button → **Add to Home Screen**.
+- **Android** (Chrome): ⋮ menu → **Add to Home screen** (or **Install app**).
+
+It opens full screen with its own icon, like an app, and works without internet too.
+Your drones stay on the phone. To move them between the phone and the computer, use
+**Backup & manage** at the bottom of the garage: export the file on one, import it on the other.
+
 > **Italiano:** su Mac trascina l'app in Applicazioni, poi apri il Terminale, incolla
 > `xattr -cr "/Applications/Drone Garage.app"` e premi Invio. Se risponde *Permission denied*,
 > scrivi `sudo` davanti e inserisci la password del Mac (mentre la scrivi non si vede niente, è normale).
 > Serve una volta sola, anche se il Mac dice che l'app è danneggiata.
+>
+> **Telefono:** apri [imfpv.github.io/drone-garage](https://imfpv.github.io/drone-garage/) e aggiungila alla schermata Home
+> (iPhone: Condividi → *Aggiungi alla schermata Home*; Android: menu ⋮ → *Aggiungi a schermata Home*).
+> Si apre a tutto schermo come un'app e funziona anche senza rete.
 
 Your drones saved with 1.x carry over: the app keeps using the same data folder.
 
@@ -141,7 +156,8 @@ the full work history (with photos) and a work report ready to send.
   <img src="docs/img/phone-drone.jpg" width="260" alt="A drone on a phone">
 </p>
 
-The same app works on a phone screen.
+The same app, on the phone: open [**imfpv.github.io/drone-garage**](https://imfpv.github.io/drone-garage/) and add it to the home screen.
+Load blackbox logs and CLI diffs from the Files app or Google Drive.
 
 ## Betaflight versions
 
@@ -159,7 +175,7 @@ tools/betaflight-versions/add-version.sh 2027.6.1
 
 ## Privacy
 
-No account, no ads, no tracking. Your drones are saved on your computer.
+No account, no ads, no tracking. Your drones are saved on your computer (or on your phone, in the phone version).
 The app only goes online to check for new Betaflight version files on this repository.
 
 ## Build from source
@@ -168,7 +184,7 @@ Web page (single HTML file):
 
 ```bash
 cd web
-python3 build.py        # writes web/index.html
+python3 build.py        # writes web/index.html, and the phone version in docs/ (GitHub Pages)
 ```
 
 Desktop app (Electron):

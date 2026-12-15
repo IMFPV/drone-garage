@@ -14,3 +14,13 @@ out=t.replace("/*CORE*/",core).replace("/*LABELS*/",lab).replace("/*CANVAS*/",c)
 assert "/*" not in out[:200]
 open(HERE + "/index.html","w").write(out)
 print("built", len(out))
+
+# GitHub Pages: the same page in ../docs, with a service worker whose cache name changes with each build
+_docs = os.path.join(HERE, "..", "docs")
+if os.path.isdir(_docs):
+    import hashlib, shutil
+    shutil.copyfile(os.path.join(HERE, "index.html"), os.path.join(_docs, "index.html"))
+    _h = hashlib.sha1(open(os.path.join(HERE, "index.html"), "rb").read()).hexdigest()[:10]
+    _sw = open(os.path.join(HERE, "sw.template.js")).read().replace("__BUILD__", _h)
+    open(os.path.join(_docs, "sw.js"), "w").write(_sw)
+    print("pages", _h)
