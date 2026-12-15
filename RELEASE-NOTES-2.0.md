@@ -10,8 +10,8 @@ Drone Tune Book is now **Drone Garage**: the place for your FPV drones, their tu
 - **Parts**: status, price and fitting date for every part; replacing one keeps its history; build cost and total spent per drone; drones with a broken part are flagged in the garage.
 - **Compare** two tunes, tune versions, backups or drones.
 - **QR label** with the tune or the drone details, saved as an image.
-- **Brand menus** for motors, props, FC/ESC, frame, receiver, battery and video; brands you type are remembered.
-- **Pro mode**: one hangar per client, work history and a work report.
+- **Brand menus** for motors, props, flight controller, ESC, frame, receiver, battery and video; brands you type are remembered.
+- **Pro mode**: one garage per client, work history and a work report.
 - Autosave, tune versions, collapsible cards, settings menu.
 
 ## Install
