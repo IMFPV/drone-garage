@@ -445,7 +445,7 @@ input[type=range]{width:100%;accent-color:var(--y);height:28px}
   <div class="about">
     <p><b>Drone Garage v2.0</b> by IMFPV. Copyright © 2026 IMFPV.</p>
     <p>This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU General Public License</a> for details.</p>
-    <p>Source code, downloads and changelog: <a href="https://github.com/IMFPV/drone-tune-book" target="_blank" rel="noopener">github.com/IMFPV/drone-tune-book</a></p>
+    <p>Source code, downloads and changelog: <a href="https://github.com/IMFPV/drone-garage" target="_blank" rel="noopener">github.com/IMFPV/drone-garage</a></p>
     <h3>Credits</h3>
     <ul>
       <li><b>Betaflight</b> firmware, 4.0 to the latest release: setting names, default values, ranges and the simplified tuning slider formulas are taken from each version's source code and checked against its simulator (SITL). GPL-3.0-or-later.</li>
@@ -511,7 +511,7 @@ const savePref = () => { try { localStorage.setItem("imfpv-pref", JSON.stringify
 
 const meta = { mode: pref.mode || "hobby", owner: "mine", name: "", tune: "", step: null, drone: {}, version: pref.version || "2026.12", lang: pref.lang || "en", tab: pref.tab || "pid", baseLabel: "Betaflight defaults" };
 // Betaflight versions added after this build: the desktop app fetches them from GitHub and keeps a copy
-const VERSIONS_URL = "https://raw.githubusercontent.com/IMFPV/drone-tune-book/main/versions/";
+const VERSIONS_URL = "https://raw.githubusercontent.com/IMFPV/drone-garage/main/versions/";
 try { (JSON.parse(localStorage.getItem("ddb-versions") || "[]") || []).forEach((d) => { if (d && /^\d{1,4}\.\d{1,2}$/.test(String(d.id)) && d.alias && d.settings) { if (!VER_ORDER.includes(d.id)) VER_ORDER.push(d.id); registerVersion(d); } }); VER_ORDER.sort((a, b) => { const p = (x) => x.split(".").map(Number); const [a1, a2] = p(a), [b1, b2] = p(b); return b1 - a1 || b2 - a2; }); } catch (e) {}
 const verSort = () => VER_ORDER.sort((a, b) => { const p = (x) => x.split(".").map(Number); const [a1, a2] = p(a), [b1, b2] = p(b); return b1 - a1 || b2 - a2; });
 function addVersionData(d, replace) {
@@ -540,7 +540,7 @@ function openVerUpd() {
   $("#vuNow").textContent = `In the list: Betaflight ${L.map((v) => v.label).join(", ")}.`;
   $("#vuMsg").textContent = "";
   $("#vuHelp").innerHTML = window.imfpv ? "The app also checks by itself each time it starts."
-    : `This page can't reach GitHub by itself. If “Check” doesn't work, download the new version’s <b>.json</b> file from <a href="https://github.com/IMFPV/drone-tune-book/tree/main/versions" target="_blank" rel="noopener">github.com/IMFPV/drone-tune-book/versions</a> and load it here. It stays saved in this browser.`;
+    : `This page can't reach GitHub by itself. If “Check” doesn't work, download the new version’s <b>.json</b> file from <a href="https://github.com/IMFPV/drone-garage/tree/main/versions" target="_blank" rel="noopener">github.com/IMFPV/drone-garage/versions</a> and load it here. It stays saved in this browser.`;
   open("#dVerUpd");
 }
 $("#setBrands").onclick = () => { $("#dSet").classList.remove("open"); renderBrands(); open("#dBrands"); };
