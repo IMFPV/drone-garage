@@ -60,6 +60,13 @@ All versions and release notes: [Releases](../../releases).
    xattr -cr "/Applications/Drone Garage.app"
    ```
 
+   If Terminal answers **Permission denied**, run it with `sudo` and type your Mac password
+   (nothing shows while you type, that's normal):
+
+   ```bash
+   sudo xattr -cr "/Applications/Drone Garage.app"
+   ```
+
    Then open Drone Garage again. You only do this once (and again after installing a new version).
 
 **Windows**: unzip and run `Drone Garage.exe`. If SmartScreen warns about an unknown publisher: *More info → Run anyway*.
@@ -67,8 +74,9 @@ All versions and release notes: [Releases](../../releases).
 **Linux**: extract and run `./"Drone Garage"`.
 
 > **Italiano:** su Mac trascina l'app in Applicazioni, poi apri il Terminale, incolla
-> `xattr -cr "/Applications/Drone Garage.app"` e premi Invio. Serve una volta sola,
-> anche se il Mac dice che l'app è danneggiata.
+> `xattr -cr "/Applications/Drone Garage.app"` e premi Invio. Se risponde *Permission denied*,
+> scrivi `sudo` davanti e inserisci la password del Mac (mentre la scrivi non si vede niente, è normale).
+> Serve una volta sola, anche se il Mac dice che l'app è danneggiata.
 
 Your drones saved with 1.x carry over: the app keeps using the same data folder.
 
